@@ -1,7 +1,7 @@
-import argparse
+import argparse, sys
 
 from modbus import Modbus
-from sma import add_tripower_register
+from sma import add_tripower_register, add_sbstorage_register, add_sbxx_1av_41_register
 from logger import TableLogger
 
 parser = argparse.ArgumentParser(description='Gather data of your sma inverter')
@@ -37,11 +37,23 @@ parser.add_argument('-u', '--unit',
                     type=int,
                     required=True,
                     help='modbus unit')
+parser.add_argument('-t', '--type',
+                    type=str,
+                    required=True,
+                    help='inverter type')
 
 args = parser.parse_args()
 
 wr = Modbus(args, logger=TableLogger())
-add_tripower_register(wr)
+
+if args.type == "tripower":
+    add_tripower_register(wr)
+elif args.type == "sbstorage":
+    add_sbstorage_register(wr)
+elif args.type == "sbxx-1av-41":
+    add_sbxx_1av_41_register(wr)
+else:
+    sys.exit("Unknown inverter type.")
 
 if args.list:
     wr.list_available_registers()
