@@ -17,6 +17,7 @@ pip install -r requirements.txt
 
 ```sh
 usage: main.py [-h] [-d] [-i INTERVAL] -a ADDRESS -p PORT -u UNIT
+               [-t {tripower,sbstorage,sbxx-1av-41}]
                registers [registers ...]
 
 Gather data of your sma inverter
@@ -33,7 +34,13 @@ optional arguments:
                         modbus ip
   -p PORT, --port PORT  modbus port
   -u UNIT, --unit UNIT  modbus unit
+  -t {tripower,sbstorage,sbxx-1av-41}, --type {tripower,sbstorage,sbxx-1av-41}
+                        inverter type (default: tripower)
 ```
+
+The registers differ per inverter model. `tools/registers_html_to_code.py` converts the
+Modbus register listing of an SMA device (HTML from the SMA download page, section
+"Background Knowledge") into the code for a new inverter type.
 
 ## Examples
 

@@ -39,8 +39,9 @@ parser.add_argument('-u', '--unit',
                     help='modbus unit')
 parser.add_argument('-t', '--type',
                     type=str,
-                    required=True,
-                    help='inverter type')
+                    default='tripower',
+                    choices=['tripower', 'sbstorage', 'sbxx-1av-41'],
+                    help='inverter type (default: tripower)')
 
 args = parser.parse_args()
 
@@ -50,10 +51,8 @@ if args.type == "tripower":
     add_tripower_register(wr)
 elif args.type == "sbstorage":
     add_sbstorage_register(wr)
-elif args.type == "sbxx-1av-41":
-    add_sbxx_1av_41_register(wr)
 else:
-    sys.exit("Unknown inverter type.")
+    add_sbxx_1av_41_register(wr)
 
 if args.list:
     wr.list_available_registers()
