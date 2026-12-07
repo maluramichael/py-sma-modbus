@@ -3,6 +3,7 @@
 <!-- links:start -->
 [![Support me on Ko-fi](https://malura.de/assets/badge/kofi.svg)](https://malura.de/go/kofi?ref=py-sma-modbus)
 [![Check out my page](https://malura.de/assets/badge/malura.svg)](https://malura.de/go/site?ref=py-sma-modbus)
+[![Join the Discord](https://malura.de/assets/badge/discord.svg)](https://malura.de/go/discord?ref=py-sma-modbus)
 <!-- links:end -->
 
 ## Installation
@@ -12,6 +13,8 @@ git clone git@github.com:maluramichael/py-sma-modbus.git
 cd py-sma-modbus
 pip install -r requirements.txt
 ```
+
+Bugs, questions, ideas: come to the [Discord](https://malura.de/go/discord?ref=py-sma-modbus).
 
 ## Usage
 
